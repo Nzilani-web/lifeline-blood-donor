@@ -33,10 +33,3 @@ HTML5 · CSS3 · JavaScript (ES6) · PHP 8 · MySQL · hosted on InfinityFree
 | `lifeline/database.sql` | SQL schema |
 | `deploy.ps1` | PowerShell script that uploads the site to InfinityFree via FTP |
 
-## Run locally (XAMPP)
-
-1. Copy the `lifeline` folder to `C:\xampp\htdocs\`.
-2. Start Apache and MySQL, open `http://localhost/phpmyadmin` and import `database.sql`.
-3. Visit `http://localhost/lifeline`.
-
-Database credentials are kept out of this repository. To use your own, copy `config.local.example.php` to `config.local.php` and fill it in.
