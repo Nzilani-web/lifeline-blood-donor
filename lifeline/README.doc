@@ -1,0 +1,52 @@
+<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word">
+<head><meta charset="utf-8"><title>LifeLine README</title></head>
+<body style="font-family:Calibri,Arial,sans-serif;font-size:11pt">
+
+<h1 style="color:#780000">LifeLine &ndash; Blood Donor Registration System</h1>
+
+<p><b>Student name:</b> ______________________ &nbsp; <b>Reg. No:</b> ______________________</p>
+<p><b>Live website:</b> https://blooddonor.great-site.net</p>
+<p><b>GitHub repository:</b> https://github.com/Nzilani-web/lifeline-blood-donor</p>
+
+<h2>1. Purpose</h2>
+<p>Hospitals in Kenya regularly face blood shortages, yet many willing donors are never contacted because there is no simple way
+to record who they are, their blood group and where they can donate. LifeLine is a web application that lets members of the public
+register as voluntary blood donors. It collects their personal details, health information and donation preferences, validates the
+data on both the browser and the server, and stores it securely in a MySQL database so that blood transfusion centres can contact
+and schedule donors.</p>
+
+<h2>2. Features</h2>
+<ul>
+  <li><b>HTML form</b> with 13 inputs using text, email, tel, date, number, radio buttons, checkboxes, drop-down lists, a textarea and a range slider.</li>
+  <li><b>CSS design</b> with a blood-red / cream / navy theme, a slanted hero banner, card layout, pill-style radio and checkbox controls and a responsive mobile layout.</li>
+  <li><b>JavaScript validation</b> for every field before submission, with inline error messages and red/green field highlighting.</li>
+  <li><b>Interactive features:</b> quick eligibility checker (age and weight sliders), live form-completion progress bar,
+      county &rarr; donation-centre dependent drop-down, blood-group compatibility hint, next-eligible-donation-date calculator
+      and a character counter.</li>
+  <li><b>PHP processing</b> that re-validates all data on the server, connects to MySQL using PDO, inserts records with
+      prepared statements and shows a success page (with a donor ID) or a list of errors. Duplicate emails are rejected.</li>
+</ul>
+
+<h2>3. Technologies</h2>
+<p>HTML5, CSS3, JavaScript (ES6), PHP 8, MySQL, hosted on InfinityFree, source code on GitHub.</p>
+
+<h2>4. Files</h2>
+<table border="1" cellpadding="4" style="border-collapse:collapse">
+  <tr><td>index.html</td><td>Registration page and form</td></tr>
+  <tr><td>style.css</td><td>Page styling</td></tr>
+  <tr><td>script.js</td><td>Client-side validation and interactive features</td></tr>
+  <tr><td>config.php</td><td>Database connection settings</td></tr>
+  <tr><td>submit.php</td><td>Server-side validation, database insert, result page</td></tr>
+  <tr><td>database.sql</td><td>SQL script that creates the donors table</td></tr>
+</table>
+
+<h2>5. How to run locally</h2>
+<ol>
+  <li>Install XAMPP and start Apache and MySQL.</li>
+  <li>Copy the project folder into <i>C:\xampp\htdocs\lifeline</i>.</li>
+  <li>Open http://localhost/phpmyadmin and import <i>database.sql</i>.</li>
+  <li>Visit http://localhost/lifeline in the browser.</li>
+</ol>
+
+</body>
+</html>

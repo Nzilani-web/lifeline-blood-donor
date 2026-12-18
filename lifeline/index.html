@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeLine | Blood Donor Registration</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+    <div class="hero-inner">
+        <div class="logo"><span class="drop"></span> LifeLine</div>
+        <h1>One pint. Three lives.</h1>
+        <p>Register as a voluntary blood donor and we'll match you with a donation centre near you.</p>
+        <div class="stats">
+            <div><strong>1 in 7</strong><span>hospital patients need blood</span></div>
+            <div><strong>56 days</strong><span>between whole-blood donations</span></div>
+            <div><strong>~10 min</strong><span>actual donation time</span></div>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+
+    <!-- Interactive feature 1: quick eligibility checker -->
+    <section class="card checker">
+        <h2>Am I eligible? <small>Quick check</small></h2>
+        <div class="checker-row">
+            <label for="chkAge">Age</label>
+            <input type="range" id="chkAge" min="10" max="80" value="25">
+            <output id="chkAgeOut">25</output>
+        </div>
+        <div class="checker-row">
+            <label for="chkWeight">Weight (kg)</label>
+            <input type="range" id="chkWeight" min="30" max="150" value="60">
+            <output id="chkWeightOut">60</output>
+        </div>
+        <p id="chkResult" class="chk-result"></p>
+    </section>
+
+    <section class="card form-card">
+        <h2>Donor Registration Form</h2>
+
+        <!-- Interactive feature 2: progress bar -->
+        <div class="progress" aria-label="Form completion">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <p class="progress-text"><span id="progressText">0</span>% complete</p>
+
+        <form id="donorForm" action="submit.php" method="POST" novalidate>
+
+            <fieldset>
+                <legend>1. Personal details</legend>
+
+                <div class="field">
+                    <label for="full_name">Full name *</label>
+                    <input type="text" id="full_name" name="full_name" placeholder="e.g. Jane Wanjiku" maxlength="100">
+                    <small class="error" id="err_full_name"></small>
+                </div>
+
+                <div class="grid-2">
+                    <div class="field">
+                        <label for="email">Email address *</label>
+                        <input type="email" id="email" name="email" placeholder="you@example.com" maxlength="150">
+                        <small class="error" id="err_email"></small>
+                    </div>
+                    <div class="field">
+                        <label for="phone">Phone number *</label>
+                        <input type="tel" id="phone" name="phone" placeholder="07XX XXX XXX" maxlength="20">
+                        <small class="error" id="err_phone"></small>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="field">
+                        <label for="date_of_birth">Date of birth *</label>
+                        <input type="date" id="date_of_birth" name="date_of_birth">
+                        <small class="error" id="err_date_of_birth"></small>
+                    </div>
+                    <div class="field">
+                        <span class="label">Gender *</span>
+                        <div class="pills">
+                            <label><input type="radio" name="gender" value="Male"> Male</label>
+                            <label><input type="radio" name="gender" value="Female"> Female</label>
+                            <label><input type="radio" name="gender" value="Other"> Other</label>
+                        </div>
+                        <small class="error" id="err_gender"></small>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>2. Health information</legend>
+
+                <div class="grid-2">
+                    <div class="field">
+                        <label for="blood_group">Blood group *</label>
+                        <select id="blood_group" name="blood_group">
+                            <option value="">-- Select --</option>
+                            <option>A+</option><option>A-</option>
+                            <option>B+</option><option>B-</option>
+                            <option>AB+</option><option>AB-</option>
+                            <option>O+</option><option>O-</option>
+                            <option value="Unknown">I don't know</option>
+                        </select>
+                        <small class="error" id="err_blood_group"></small>
+                        <p class="hint" id="bloodInfo"></p>
+                    </div>
+                    <div class="field">
+                        <label for="weight_kg">Weight (kg) *</label>
+                        <input type="number" id="weight_kg" name="weight_kg" min="30" max="250" step="0.1" placeholder="e.g. 62">
+                        <small class="error" id="err_weight_kg"></small>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="last_donation">Date of last donation (leave blank if first time)</label>
+                    <input type="date" id="last_donation" name="last_donation">
+                    <small class="error" id="err_last_donation"></small>
+                    <p class="hint" id="nextEligible"></p>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>3. Donation preferences</legend>
+
+                <div class="grid-2">
+                    <div class="field">
+                        <label for="county">County *</label>
+                        <select id="county" name="county">
+                            <option value="">-- Select county --</option>
+                            <option>Nairobi</option>
+                            <option>Mombasa</option>
+                            <option>Kisumu</option>
+                            <option>Nakuru</option>
+                            <option>Uasin Gishu</option>
+                            <option>Kisii</option>
+                        </select>
+                        <small class="error" id="err_county"></small>
+                    </div>
+                    <div class="field">
+                        <label for="donation_centre">Donation centre *</label>
+                        <select id="donation_centre" name="donation_centre" disabled>
+                            <option value="">-- Choose a county first --</option>
+                        </select>
+                        <small class="error" id="err_donation_centre"></small>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="preferred_date">Preferred donation date *</label>
+                    <input type="date" id="preferred_date" name="preferred_date">
+                    <small class="error" id="err_preferred_date"></small>
+                </div>
+
+                <div class="field">
+                    <span class="label">How should we contact you? *</span>
+                    <div class="pills">
+                        <label><input type="checkbox" name="contact_methods[]" value="SMS"> SMS</label>
+                        <label><input type="checkbox" name="contact_methods[]" value="Email"> Email</label>
+                        <label><input type="checkbox" name="contact_methods[]" value="Phone call"> Phone call</label>
+                        <label><input type="checkbox" name="contact_methods[]" value="WhatsApp"> WhatsApp</label>
+                    </div>
+                    <small class="error" id="err_contact_methods"></small>
+                </div>
+
+                <div class="field">
+                    <label for="notes">Anything we should know? (optional)</label>
+                    <textarea id="notes" name="notes" rows="3" maxlength="300" placeholder="e.g. allergies, medication, fear of needles..."></textarea>
+                    <small class="counter"><span id="notesCount">0</span>/300</small>
+                </div>
+
+                <div class="field">
+                    <label class="consent">
+                        <input type="checkbox" id="consent" name="consent" value="yes">
+                        I confirm the information above is accurate and I agree to be contacted about blood donation.
+                    </label>
+                    <small class="error" id="err_consent"></small>
+                </div>
+            </fieldset>
+
+            <div class="actions">
+                <button type="reset" class="btn btn-ghost">Clear</button>
+                <button type="submit" class="btn btn-primary">Register as Donor</button>
+            </div>
+        </form>
+    </section>
+</main>
+
+<footer>
+    <p>&copy; 2026 LifeLine Donor Registry &middot; BBIT Web Programming Assignment</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

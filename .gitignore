@@ -1,0 +1,5 @@
+# Private database credentials - never commit
+lifeline/config.local.php
+
+# Word temporary lock files
+~$*
